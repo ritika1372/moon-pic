@@ -1,0 +1,97 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: black;
+}
+
+/* Orbit container shifted to the right side of screen */
+.orbit-container {
+  position: fixed;
+  top: 50%;
+  right: 40px; /* Push it toward the right side */
+  width: 500px; /* Increased orbit container size */
+  height: 500px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+/* Profile (Earth) image centered in orbit container */
+.img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 250px;  /* Increased Earth size */
+  height: 250px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 3px solid #4af7ff;
+  box-shadow: 0 0 20px #4af7ff;
+  object-fit: cover;
+  animation: rotateImg 10s linear infinite;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+/* Hover effect on Earth */
+.img:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+  animation-play-state: paused;
+  box-shadow:
+    0 0 30px #7f00ff,
+    0 0 60px #7f00ff,
+    0 0 90px #00f0ff,
+    0 0 120px #8f00ff,
+    inset 0 0 40px #4400ff;
+}
+
+/* Rotation animation for Earth */
+@keyframes rotateImg {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Orbit path for moon (invisible circle) */
+.moon-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 500px; /* Match container size */
+  height: 500px;
+  transform: translate(-50%, -50%);
+  transform-origin: center;
+  animation: orbitMoon 6s linear infinite;
+  z-index: 1;
+}
+
+/* Moon positioned at orbit edge */
+.moon {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 80px;   /* Increased moon size */
+  height: 80px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  box-shadow: 0 0 20px white;
+}
+
+/* Moon orbit animation */
+@keyframes orbitMoon {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Pause orbit on Earth hover */
+.img:hover ~ .moon-orbit {
+  animation-play-state: paused;
+}
